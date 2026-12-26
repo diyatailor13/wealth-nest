@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "Wealth Nest API (Phase 1)",
+    "description": "All 16 Phase 1 REST endpoints. Cookies are persisted automatically by Postman after login/signup.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "memberId", "value": "" },
+    { "key": "companyId", "value": "" },
+    { "key": "fdId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "1. Signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vikram Shah\",\n  \"email\": \"vikram@example.com\",\n  \"password\": \"ChangeMe123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/signup"
+          }
+        },
+        {
+          "name": "2. Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"vikram@shahfamily.example\",\n  \"password\": \"change-me-too\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "3. Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        },
+        {
+          "name": "4. Me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Family Members",
+      "item": [
+        {
+          "name": "5. List Members",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members"
+          }
+        },
+        {
+          "name": "6. Create Member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bhakti Shah\",\n  \"relationship\": \"Spouse\",\n  \"dob\": \"1983-08-22\",\n  \"phone\": \"9820000002\",\n  \"email\": \"bhakti@shahfamily.example\",\n  \"status\": \"Active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/members"
+          }
+        },
+        {
+          "name": "7. Update Member",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bhakti Shah\",\n  \"relationship\": \"Spouse\",\n  \"dob\": \"1983-08-22\",\n  \"phone\": \"9820000002\",\n  \"email\": \"bhakti@shahfamily.example\",\n  \"status\": \"Active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/members/{{memberId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "8. List Companies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/companies"
+          }
+        },
+        {
+          "name": "9. Create Company",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Veradata Technologies (OPC) Pvt Ltd\",\n  \"type\": \"OPC Private Limited\",\n  \"pan\": \"ABCDE1234F\",\n  \"address\": \"101 Demo Business Park, Andheri East\",\n  \"city\": \"Mumbai\",\n  \"status\": \"Active\",\n  \"members\": [{ \"memberId\": \"{{memberId}}\", \"role\": \"Director\" }]\n}"
+            },
+            "url": "{{baseUrl}}/api/companies"
+          }
+        },
+        {
+          "name": "10. Update Company",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Veradata Technologies (OPC) Pvt Ltd\",\n  \"type\": \"OPC Private Limited\",\n  \"pan\": \"ABCDE1234F\",\n  \"address\": \"101 Demo Business Park, Andheri East\",\n  \"city\": \"Mumbai\",\n  \"status\": \"Active\",\n  \"members\": [{ \"memberId\": \"{{memberId}}\", \"role\": \"Director\" }]\n}"
+            },
+            "url": "{{baseUrl}}/api/companies/{{companyId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fixed Deposits",
+      "item": [
+        {
+          "name": "11. List FDs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/fds?status=Active",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "fds"],
+              "query": [
+                { "key": "status", "value": "Active" },
+                { "key": "memberId", "value": "", "disabled": true },
+                { "key": "companyId", "value": "", "disabled": true },
+                { "key": "bank", "value": "", "disabled": true },
+                { "key": "ownershipType", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "12. Get FD by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fds/{{fdId}}"
+          }
+        },
+        {
+          "name": "13. Create FD",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownershipType\": \"Individual\",\n  \"holders\": [{ \"memberId\": \"{{memberId}}\" }],\n  \"bank\": \"SBI\",\n  \"fdNumber\": \"SBI-1001\",\n  \"amount\": \"500000\",\n  \"bookingDate\": \"2026-04-01\",\n  \"tenureYears\": 2,\n  \"tenureMonths\": 0,\n  \"interestRate\": \"7.00\",\n  \"interestType\": \"Cumulative\",\n  \"status\": \"Active\",\n  \"remarks\": \"\",\n  \"nominee\": { \"name\": \"Manan Shah\", \"relationship\": \"Son\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/fds"
+          }
+        },
+        {
+          "name": "14. Update FD",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownershipType\": \"Individual\",\n  \"holders\": [{ \"memberId\": \"{{memberId}}\" }],\n  \"bank\": \"SBI\",\n  \"fdNumber\": \"SBI-1001\",\n  \"amount\": \"500000\",\n  \"bookingDate\": \"2026-04-01\",\n  \"tenureYears\": 2,\n  \"tenureMonths\": 0,\n  \"interestRate\": \"7.00\",\n  \"interestType\": \"Cumulative\",\n  \"status\": \"Active\",\n  \"remarks\": \"Updated remark\",\n  \"nominee\": { \"name\": \"Manan Shah\", \"relationship\": \"Son\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/fds/{{fdId}}"
+          }
+        },
+        {
+          "name": "15. Calculate FD Preview",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": \"500000\",\n  \"interestRate\": \"7.00\",\n  \"tenureYears\": 2,\n  \"tenureMonths\": 0,\n  \"interestType\": \"Cumulative\",\n  \"bookingDate\": \"2026-04-01\"\n}"
+            },
+            "url": "{{baseUrl}}/api/fds/calculate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "16. Get Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard"
+          }
+        }
+      ]
+    }
+  ]
+}

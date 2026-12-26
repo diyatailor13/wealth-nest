@@ -1,0 +1,25 @@
+{
+  "name": "wealth-nest",
+  "private": true,
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.5.3"
+  },
+  "lint-staged": {
+    "api/**/*.{js,mjs,cjs}": [
+      "node api/node_modules/eslint/bin/eslint.js --config api/eslint.config.js --fix",
+      "prettier --write"
+    ],
+    "web/**/*.{js,jsx,mjs,cjs}": [
+      "node web/node_modules/eslint/bin/eslint.js --config web/eslint.config.js --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
+  }
+}
