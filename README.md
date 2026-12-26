@@ -1,4 +1,4 @@
-# Wealth Nest (Phase 1)
+# Wealth Nest 
 
 A family Fixed Deposit tracker built with the **MERN** stack (JavaScript). One admin records Individual, Joint, and Company Fixed Deposits and views a family dashboard where every Active FD is counted once.
 
