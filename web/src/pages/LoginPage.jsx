@@ -66,7 +66,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <p className="text-xs text-white/70">Veradata Technologies · Phase 1</p>
+        <p className="text-xs text-white/70">Veradata Technologies</p>
       </section>
 
       <section className="flex-1 flex items-center justify-center p-6 min-[900px]:p-12">
@@ -89,7 +89,7 @@ export default function LoginPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Vikram Shah"
+                  placeholder="Name Surname"
                   autoComplete="name"
                   className="w-full min-h-[44px] px-3.5 bg-card border border-border rounded-[var(--radius-control)] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
