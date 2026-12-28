@@ -1,5 +1,4 @@
-<img width="1683" height="681" alt="Screenshot 2026-12-28 212646" src="https://github.com/user-attachments/assets/d8b72241-c8ee-491f-b75c-8d5083c734a9" /># Wealth Nest
-
+## Wealth Nest
 A family Fixed Deposit tracker built with the MERN stack (JavaScript). One admin records Individual, Joint, and Company Fixed Deposits and views a family dashboard where every Active FD is counted once.
 
 ## Features
@@ -12,17 +11,17 @@ A family Fixed Deposit tracker built with the MERN stack (JavaScript). One admin
 
 ## Screenshots
 
-| Login | Dashboard |
-| --- | --- |
-| ![Login](<img width="1845" height="863" alt="image" src="https://github.com/user-attachments/assets/c137a0eb-3b86-40a7-af50-0ec8b0dc86c7" />
-) | ![Dashboard](<img width="1651" height="885" alt="Screenshot 2026-12-28 212724" src="https://github.com/user-attachments/assets/8fcd490e-cd5b-453c-839e-ce39f34e5d90" />
-) |
-| **Family members** | **Companies** |
-| ![Family members](<img width="1596" height="805" alt="Screenshot 2026-12-28 212701" src="https://github.com/user-attachments/assets/2da1bc82-522e-4681-a7a1-721422f54838" />
-) | ![Companies](<img width="1593" height="866" alt="image" src="https://github.com/user-attachments/assets/c64598e3-06f9-4b33-a8f0-7bdfb1935719" />
-) |
-| **Add FD** | **FD list** |
+|**Login**|
+|![Login](<img width="1845" height="863" alt="image" src="https://github.com/user-attachments/assets/c137a0eb-3b86-40a7-af50-0ec8b0dc86c7" />) 
+| **Dashboard** |
+| ![Dashboard](<img width="1651" height="885" alt="Screenshot 2026-12-28 212724" src="https://github.com/user-attachments/assets/8fcd490e-cd5b-453c-839e-ce39f34e5d90" />) 
+| **Family members** 
+| ![Family members](<img width="1596" height="805" alt="Screenshot 2026-12-28 212701" src="https://github.com/user-attachments/assets/2da1bc82-522e-4681-a7a1-721422f54838" />) 
+| **Companies** |
+| ![Companies](<img width="1593" height="866" alt="image" src="https://github.com/user-attachments/assets/c64598e3-06f9-4b33-a8f0-7bdfb1935719" />) |
+| **Add FD** 
 | ![Add FD](<img width="1667" height="875" alt="Screenshot 2026-12-28 212553" src="https://github.com/user-attachments/assets/f232fd9d-ac6c-4f5a-aa62-b68d7b092397" /> ) 
+| **FD list** |
 | ![FD list](<img width="1622" height="791" alt="image" src="https://github.com/user-attachments/assets/a2b17149-5dc0-4db6-8b8e-fe1ab7188920" /> ) |
 
 ## Stack
