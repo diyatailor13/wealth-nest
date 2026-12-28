@@ -627,7 +627,7 @@ export default function FdFormPage() {
                     type="text"
                     value={form.nomineeName}
                     onChange={(e) => handleField('nomineeName', e.target.value)}
-                    placeholder="e.g. Manan Shah"
+                    placeholder="e.g.Name Surname"
                     className="w-full min-h-[44px] px-3 bg-card border border-border rounded-[var(--radius-control)] text-sm text-ink"
                   />
                 </div>
